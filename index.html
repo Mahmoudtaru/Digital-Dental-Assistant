@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Dental Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Brand Colors */
+        :root {
+            --brand-purple: #5c5a92;
+            --brand-purple-dark: #4a487f;
+            --brand-green: #8c9b6c;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hidden {
+            display: none;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease-in-out;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: var(--brand-purple);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: var(--brand-purple-dark);
+        }
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+        .result-card {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%236b7280%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.4-5.4-13z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: left 0.75rem center;
+            background-size: 0.65em auto;
+            padding-left: 2.5rem;
+        }
+        html[dir="ltr"] select {
+            background-position: right 0.75rem center;
+            padding-right: 2.5rem;
+            padding-left: 0.75rem;
+        }
+        .brand-text { color: var(--brand-purple); }
+        .brand-border { border-color: var(--brand-purple); }
+        .brand-bg-light { background-color: #f0f0f8; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold brand-text" data-lang-ar="برنامج مساعد طبيب الأسنان الرقمي 🦷" data-lang-en="Digital Dental Assistant 🦷">برنامج مساعد طبيب الأسنان الرقمي 🦷</h1>
+            <p class="text-gray-600 mt-2" data-lang-ar="تطبيق شامل لمساعدتك في وصف العلاج المناسب للحالات المختلفة في طب أسنان البالغين والأطفال." data-lang-en="A comprehensive app to help you prescribe the right treatment for adults and children.">تطبيق شامل لمساعدتك في وصف العلاج المناسب للحالات المختلفة في طب أسنان البالغين والأطفال.</p>
+        </header>
+
+        <!-- Builder Info -->
+        <div class="text-center mb-6 p-4 brand-bg-light border-l-4 brand-border rounded-r-lg">
+            <p class="font-bold" data-lang-ar="تم بناءه بواسطة: دكتور محمود حرب" data-lang-en="Built by: Dr. Mahmoud Harb">تم بناءه بواسطة: دكتور محمود حرب</p>
+            <p class="italic brand-text my-1" data-lang-ar="خليك دايما Smarter With Ai" data-lang-en="Always be Smarter With Ai">خليك دايما Smarter With Ai</p>
+            <div class="flex justify-center items-center mt-2">
+                <a href="https://t.me/AI_with_mood" target="_blank" class="brand-text hover:underline mx-2">Telegram</a>
+                <a href="https://www.facebook.com/profile.php?id=61577068962672" target="_blank" class="brand-text hover:underline mx-2">Facebook</a>
+            </div>
+        </div>
+        
+        <!-- Language Switcher -->
+        <div class="text-center mb-8">
+            <button id="lang-switcher" class="btn btn-secondary" data-lang-ar="Switch to English" data-lang-en="تبديل إلى العربية">Switch to English</button>
+        </div>
+
+        <main id="app-container" class="space-y-6">
+            <!-- Step 1: Patient Type -->
+            <div id="step-patient-type" class="card text-center">
+                <h2 class="text-xl font-bold mb-4" data-lang-ar="من فضلك حدد نوع المريض" data-lang-en="Please select patient type">من فضلك حدد نوع المريض</h2>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="btn btn-primary flex-1" onclick="selectPatientType('Adult')">
+                        <span data-lang-ar="بالغ" data-lang-en="Adult">بالغ</span>
+                    </button>
+                    <button class="btn btn-primary flex-1" onclick="selectPatientType('Child')">
+                        <span data-lang-ar="طفل" data-lang-en="Child">طفل</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Medication Category -->
+            <div id="step-med-category" class="card text-center hidden">
+                <h2 class="text-xl font-bold mb-4" data-lang-ar="اختر نوع العلاج" data-lang-en="Choose medication type">اختر نوع العلاج</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button class="btn btn-secondary" onclick="selectMedCategory('Analgesic')"><span data-lang-ar="مسكن" data-lang-en="Analgesic">مسكن</span></button>
+                    <button class="btn btn-secondary" onclick="selectMedCategory('Mouthwash')"><span data-lang-ar="غسول فم" data-lang-en="Mouthwash">غسول فم</span></button>
+                    <button class="btn btn-secondary" onclick="selectMedCategory('Antibiotic')"><span data-lang-ar="مضاد حيوي" data-lang-en="Antibiotic">مضاد حيوي</span></button>
+                </div>
+            </div>
+
+            <!-- Forms Container -->
+            <div id="forms-container" class="hidden space-y-4"></div>
+
+            <!-- Result Display -->
+            <div id="result-container" class="hidden"></div>
+            
+            <!-- Back Button -->
+            <div class="text-center">
+                <button id="back-btn" class="btn btn-secondary hidden" onclick="goBack()"><span data-lang-ar="رجوع" data-lang-en="Back">رجوع</span></button>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // --- APPLICATION STATE ---
+        let currentState = {
+            lang: 'ar',
+            patientType: null,
+            medCategory: null,
+            step: 1,
+            history: [],
+        };
+
+        // --- DOM ELEMENTS ---
+        const langSwitcher = document.getElementById('lang-switcher');
+        const stepPatientType = document.getElementById('step-patient-type');
+        const stepMedCategory = document.getElementById('step-med-category');
+        const formsContainer = document.getElementById('forms-container');
+        const resultContainer = document.getElementById('result-container');
+        const backBtn = document.getElementById('back-btn');
+        
+        // --- LANGUAGE & TRANSLATION & DB---
+        const translations = {};
+        const DB = {};
+
+        function getTranslation(key) {
+            return translations[key]?.[currentState.lang] || key;
+        }
+
+        function toggleLanguage() {
+            currentState.lang = currentState.lang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentState.lang;
+            document.documentElement.dir = currentState.lang === 'ar' ? 'rtl' : 'ltr';
+
+            document.querySelectorAll('[data-lang-ar]').forEach(el => {
+                const key = currentState.lang === 'ar' ? 'langAr' : 'langEn';
+                el.textContent = el.dataset[key];
+            });
+            
+            if (currentState.step === 3 || currentState.step === 4) {
+                 const form = document.querySelector('#forms-container form');
+                 if (form) {
+                    // 1. Save current selections before re-rendering
+                    const formData = new FormData(form);
+                    const selections = Object.fromEntries(formData.entries());
+
+                    // 2. Re-render the form with the new language
+                    renderDetailsForm();
+
+                    // 3. Restore selections in the newly rendered form
+                    const newForm = document.querySelector('#forms-container form');
+                    if (newForm) {
+                        for (const [name, value] of Object.entries(selections)) {
+                            const input = newForm.querySelector(`[name="${name}"]`);
+                            if (input && value) {
+                                input.value = value;
+                            }
+                        }
+                    }
+
+                    // 4. If we were on the results page, re-display the translated result
+                    if (currentState.step === 4) {
+                        displayResult(selections, false); // false to not push to history
+                    }
+                 }
+            }
+        }
+
+        langSwitcher.addEventListener('click', toggleLanguage);
+
+        // --- UI NAVIGATION & LOGIC ---
+        function updateUI() {
+            [stepPatientType, stepMedCategory, formsContainer, resultContainer, backBtn].forEach(el => el.classList.add('hidden'));
+            
+            if(currentState.step < 4) {
+                 resultContainer.innerHTML = '';
+            }
+            if(currentState.step < 3) {
+                 formsContainer.innerHTML = '';
+            }
+
+
+            switch (currentState.step) {
+                case 1:
+                    stepPatientType.classList.remove('hidden');
+                    break;
+                case 2:
+                    stepMedCategory.classList.remove('hidden');
+                    backBtn.classList.remove('hidden');
+                    break;
+                case 3:
+                    formsContainer.classList.remove('hidden');
+                    backBtn.classList.remove('hidden');
+                    renderDetailsForm();
+                    break;
+                case 4:
+                    formsContainer.classList.remove('hidden');
+                    resultContainer.classList.remove('hidden');
+                    backBtn.classList.remove('hidden');
+                    break;
+            }
+        }
+
+        function saveState() {
+            currentState.history.push(JSON.parse(JSON.stringify(currentState)));
+        }
+
+        function selectPatientType(type) {
+            saveState();
+            currentState.patientType = type;
+            currentState.step = 2;
+            updateUI();
+        }
+
+        function selectMedCategory(category) {
+            saveState();
+            currentState.medCategory = category;
+            currentState.step = 3;
+            updateUI();
+        }
+        
+        function goBack() {
+            if (currentState.history.length > 0) {
+                const prevState = currentState.history.pop();
+                Object.assign(currentState, prevState);
+                updateUI();
+            }
+        }
+        
+        function renderDetailsForm() {
+            formsContainer.innerHTML = getFormHTML(currentState.patientType, currentState.medCategory);
+            const form = formsContainer.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(form);
+                    const selections = Object.fromEntries(formData.entries());
+                    displayResult(selections);
+                });
+            } else {
+                 resultContainer.innerHTML = '';
+            }
+        }
+
+        function getFormHTML(patientType, medCategory) {
+            const t = getTranslation;
+            let formContent = '';
+            
+            const createSelect = (labelKey, name, options) => {
+                let optionsHTML = `<option value="" disabled selected>${t('selectOption')}</option>`;
+                for (const option of options) {
+                    optionsHTML += `<option value="${option.value}">${t(option.key)}</option>`;
+                }
+                return `<div><label class="font-bold">${t(labelKey)}</label><select name="${name}" class="w-full mt-2 p-3 border border-gray-300 rounded-lg bg-white" required>${optionsHTML}</select></div>`;
+            };
+
+            if (patientType === 'Adult') {
+                switch (medCategory) {
+                    case 'Analgesic':
+                        formContent = `<div class="space-y-4">
+                            ${createSelect('painLevel', 'painLevel', [
+                                { value: 'Mild', key: 'mild' },
+                                { value: 'Moderate', key: 'moderate' },
+                                { value: 'Severe', key: 'severe' }
+                            ])}
+                            ${createSelect('specialConsiderations', 'specialConsideration', [
+                                { value: 'None', key: 'none' },
+                                { value: 'Pregnancy', key: 'pregnancy' },
+                                { value: 'Hypertension', key: 'hypertension' },
+                                { value: 'StomachProblems', key: 'stomachProblems' },
+                                { value: 'Hepatic', key: 'hepaticPatient' },
+                                { value: 'Renal', key: 'renalPatient' },
+                                { value: 'Cardiac', key: 'cardiacPatient' }
+                            ])}
+                        </div>`;
+                        break;
+                    case 'Mouthwash':
+                        formContent = createSelect('indication', 'indication', [
+                            { value: 'PDL', key: 'pdl' },
+                            { value: 'Ulcers', key: 'ulcers' },
+                            { value: 'Mucositis', key: 'mucositis' },
+                            { value: 'Halitosis', key: 'halitosis' },
+                            { value: 'HighCariesRisk', key: 'highCariesRisk' },
+                            { value: 'Xerostomia', key: 'xerostomia' },
+                            { value: 'Whitening', key: 'whitening' }
+                        ]);
+                        break;
+                    case 'Antibiotic':
+                         formContent = `<div class="space-y-4">
+                            ${createSelect('diagnosis', 'diagnosis', [
+                                { value: 'AbscessCellulitis', key: 'abscessCellulitis' },
+                                { value: 'ANUG', key: 'anug' },
+                                { value: 'AggressivePeriodontitis', key: 'aggressivePeriodontitis' },
+                                { value: 'Osteomyelitis', key: 'osteomyelitis' },
+                                { value: 'ImmunoCompromised', key: 'immunoCompromised' },
+                                { value: 'Prophylaxis', key: 'prophylaxis' }
+                            ])}
+                            ${createSelect('specialConsiderations', 'specialConsideration', [
+                                { value: 'None', key: 'none' },
+                                { value: 'PenicillinAllergy', key: 'penicillinAllergy' },
+                                { value: 'Pregnancy', key: 'pregnancy' },
+                                { value: 'Hepatic', key: 'hepaticPatient' },
+                                { value: 'Renal', key: 'renalPatient' },
+                                { value: 'Alcohol', key: 'alcoholConsumer' }
+                            ])}
+                        </div>`;
+                        break;
+                }
+            } else { // Child
+                 switch (medCategory) {
+                    case 'Analgesic':
+                        formContent = createSelect('chooseDrug', 'drug', [
+                            { value: 'Paracetamol', key: 'paracetamol' },
+                            { value: 'Ibuprofen', key: 'ibuprofen' },
+                            { value: 'DiclofenacNa', key: 'diclofenacNa' }
+                        ]);
+                        break;
+                    case 'Antibiotic':
+                        formContent = createSelect('clinicalSituation', 'situation', [
+                            { value: 'WithIntervention', key: 'withIntervention' },
+                            { value: 'CellulitisNoOpen', key: 'cellulitisNoOpen' }
+                        ]);
+                        break;
+                    case 'Mouthwash':
+                        return `<div class="card text-center p-6"><p class="text-lg">${t('mouthwashNotForChildren')}</p></div>`;
+                }
+            }
+            return `<form class="card space-y-6">${formContent}<button type="submit" class="btn btn-primary w-full">${t('showRecommendation')}</button></form>`;
+        }
+        
+        function displayResult(selections, save = true) {
+            if (save) saveState();
+            currentState.step = 4;
+            const t = getTranslation;
+            let resultHTML = `<div class="card space-y-4" id="prescription-content-visible">`; 
+            resultHTML += `<h2 class="text-xl font-bold brand-text">${t('recommendationTitle')}</h2>`;
+
+            const { patientType, medCategory } = currentState;
+            
+            if (patientType === 'Adult') {
+                if (medCategory === 'Analgesic') {
+                    const { painLevel, specialConsideration } = selections;
+                    let resultKey = painLevel;
+                    if (specialConsideration !== 'None') {
+                        resultKey = specialConsideration;
+                    } else if (painLevel === 'Mild') {
+                        resultKey = 'Paracetamol';
+                    }
+                    if (DB.Adult.Analgesic[resultKey]) {
+                        resultHTML += DB.Adult.Analgesic[resultKey](t);
+                    }
+                }
+                if (medCategory === 'Mouthwash') {
+                    resultHTML += DB.Adult.Mouthwash[selections.indication](t);
+                }
+                if (medCategory === 'Antibiotic') {
+                    const { diagnosis, specialConsideration } = selections;
+                    if (specialConsideration !== 'None') {
+                        resultHTML += DB.Adult.Antibiotic.Special[specialConsideration](t);
+                    } else {
+                        resultHTML += DB.Adult.Antibiotic.Diagnosis[diagnosis](t);
+                    }
+                }
+            }
+            
+            if (patientType === 'Child') {
+                if (medCategory === 'Analgesic') {
+                    resultHTML += DB.Child.Analgesic[selections.drug](t);
+                }
+                if (medCategory === 'Antibiotic') {
+                    resultHTML += DB.Child.Antibiotic[selections.situation](t);
+                }
+                resultHTML += DB.Child.DoseRules(t);
+            }
+
+            resultHTML += `</div>`;
+            resultHTML += `<div class="mt-6 text-center">
+                <button id="pdf-download-btn" onclick="downloadPDF()" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block ltr:mr-2 rtl:ml-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    <span>${t('downloadPdf')}</span>
+                </button>
+            </div>`;
+
+            resultContainer.innerHTML = resultHTML;
+            updateUI();
+            resultContainer.scrollIntoView();
+        }
+
+        function downloadPDF() {
+            const btn = document.getElementById('pdf-download-btn');
+            const t = getTranslation;
+
+            if (!btn) return;
+
+            btn.disabled = true;
+            btn.innerHTML = `<span>${t('downloading')}</span>`;
+
+            // Create a hidden element for PDF generation
+            const pdfElement = document.createElement('div');
+            pdfElement.style.position = 'absolute';
+            pdfElement.style.left = '-9999px';
+            pdfElement.style.width = '700px'; // A4-like width
+            pdfElement.style.padding = '20px';
+            pdfElement.style.backgroundColor = 'white';
+            pdfElement.style.fontFamily = "'Tajawal', sans-serif";
+            
+            // Get user selections
+            const form = document.querySelector('#forms-container form');
+            const formData = new FormData(form);
+            const selections = Object.fromEntries(formData.entries());
+            
+            // Build PDF content
+            let pdfContent = `<div dir="${currentState.lang === 'ar' ? 'rtl' : 'ltr'}">`;
+            pdfContent += `<h1 style="color: #5c5a92; font-size: 24px; text-align: center; font-weight: bold;">${t('pdfTitle')}</h1>`;
+            pdfContent += `<hr style="margin: 16px 0;" />`;
+            
+            // Add Patient & Medication Type
+            pdfContent += `<p><strong>${t('pdfPatientType')}:</strong> ${t(currentState.patientType)}</p>`;
+            pdfContent += `<p><strong>${t('pdfMedCategory')}:</strong> ${t(currentState.medCategory)}</p>`;
+
+            // Add Reason for Prescription
+            pdfContent += `<h2 style="font-size: 18px; font-weight: bold; margin-top: 16px;">${t('pdfReason')}</h2>`;
+            let reasonsHTML = '<ul style="list-style-type: disc; padding-right: 20px; padding-left: 20px;">';
+            for(const [key, value] of Object.entries(selections)) {
+                const label = t(key);
+                const valText = t(value);
+                if(label && valText) {
+                    reasonsHTML += `<li><strong>${label}:</strong> ${valText}</li>`;
+                }
+            }
+            reasonsHTML += '</ul>';
+            pdfContent += reasonsHTML;
+
+            // Add Recommendation
+            const recommendationContent = document.getElementById('prescription-content-visible').innerHTML;
+            pdfContent += recommendationContent.replace('class="text-xl font-bold brand-text"', 'style="font-size: 18px; font-weight: bold; margin-top: 16px; color: #5c5a92;"');
+
+            // Add Footer
+            pdfContent += `<div style="text-align: center; margin-top: 40px; padding-top: 16px; border-top: 1px solid #ccc; font-size: 12px; color: #666;">
+                <p style="font-size: 16px; font-weight: bold; color: #8c9b6c; margin-bottom: 8px;">${t('pdfThanksV2')}</p>
+                <p>${t('pdfDisclaimerV2')}</p>
+                <p style="font-weight: bold; margin-top: 16px;">${t('pdfBuiltByV2')}</p>
+                <p style="font-style: italic; color: #5c5a92; margin-bottom: 8px;">${t('pdfCaption')}</p>
+                <p style="font-weight: bold;">${t('pdfFollowUs')}</p>
+                <p><b>Telegram:</b> t.me/AI_with_mood</p>
+                <p><b>Facebook:</b> facebook.com/profile.php?id=61577068962672</p>
+            </div>`;
+
+            pdfContent += `</div>`;
+            pdfElement.innerHTML = pdfContent;
+            document.body.appendChild(pdfElement);
+
+            html2canvas(pdfElement, {
+                scale: 2, 
+                useCORS: true,
+                backgroundColor: '#ffffff'
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'p',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = pdf.internal.pageSize.getHeight();
+                const canvasWidth = canvas.width;
+                const canvasHeight = canvas.height;
+                const ratio = canvasWidth / canvasHeight;
+
+                let imgWidth = pdfWidth; 
+                let imgHeight = imgWidth / ratio;
+                
+                if (imgHeight > pdfHeight) {
+                    imgHeight = pdfHeight;
+                    imgWidth = imgHeight * ratio;
+                }
+
+                pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                pdf.save('prescription.pdf');
+                
+                btn.disabled = false;
+                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block ltr:mr-2 rtl:ml-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    <span>${t('downloadPdf')}</span>`;
+                
+                document.body.removeChild(pdfElement);
+            });
+        }
+
+
+        // --- INITIALIZE ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const generateResultCard = (titleKey, contentKey) => {
+                const t = getTranslation;
+                return `<div class="result-card"><h3 class="font-bold text-lg">${t(titleKey)}</h3><div class="mt-2 space-y-1 text-gray-700">${t(contentKey)}</div></div>`;
+            }
+            
+            // --- DATABASE & TRANSLATIONS ---
+            Object.assign(DB, {
+                Adult: {
+                    Analgesic: {
+                        Paracetamol: (t) => generateResultCard('analgesicParacetamolTitle', 'analgesicParacetamolRec'),
+                        Pregnancy: (t) => generateResultCard('analgesicParacetamolTitle', 'analgesicPregnancyRec'),
+                        Hypertension: (t) => generateResultCard('analgesicParacetamolTitle', 'analgesicHypertensionRec'),
+                        StomachProblems: (t) => generateResultCard('analgesicParacetamolTitle', 'analgesicStomachRec'),
+                        Hepatic: (t) => generateResultCard('analgesicHepaticTitle', 'analgesicHepaticRec'),
+                        Renal: (t) => generateResultCard('analgesicRenalTitle', 'analgesicRenalRec'),
+                        Cardiac: (t) => generateResultCard('analgesicCardiacTitle', 'analgesicCardiacRec'),
+                        Moderate: (t) => generateResultCard('analgesicModerateTitle', 'analgesicModerateRec'),
+                        Severe: (t) => generateResultCard('analgesicSevereTitle', 'analgesicSevereRec'),
+                    },
+                    Mouthwash: {
+                        PDL: (t) => generateResultCard('mwPdlTitle', 'mwPdlRec'),
+                        Ulcers: (t) => generateResultCard('mwUlcersTitle', 'mwUlcersRec'),
+                        Mucositis: (t) => generateResultCard('mwMucositisTitle', 'mwMucositisRec'),
+                        Halitosis: (t) => generateResultCard('mwHalitosisTitle', 'mwHalitosisRec'),
+                        HighCariesRisk: (t) => generateResultCard('mwCariesTitle', 'mwCariesRec'),
+                        Xerostomia: (t) => generateResultCard('mwXerostomiaTitle', 'mwXerostomiaRec'),
+                        Whitening: (t) => generateResultCard('mwWhiteningTitle', 'mwWhiteningRec'),
+                    },
+                    Antibiotic: {
+                        Diagnosis: {
+                            AbscessCellulitis: (t) => generateResultCard('abxAbscessTitle', 'abxAbscessRec'),
+                            ANUG: (t) => generateResultCard('abxAnugTitle', 'abxAnugRec'),
+                            AggressivePeriodontitis: (t) => generateResultCard('abxAggressiveTitle', 'abxAggressiveRec'),
+                            Osteomyelitis: (t) => generateResultCard('abxOsteoTitle', 'abxOsteoRec'),
+                            ImmunoCompromised: (t) => generateResultCard('abxImmunoTitle', 'abxImmunoRec'),
+                            Prophylaxis: (t) => generateResultCard('abxProphylaxisTitle', 'abxProphylaxisRec'),
+                        },
+                        Special: {
+                            PenicillinAllergy: (t) => generateResultCard('abxAllergyTitle', 'abxAllergyRec'),
+                            Pregnancy: (t) => generateResultCard('abxPregnancyTitle', 'abxPregnancyRec'),
+                            Hepatic: (t) => generateResultCard('abxHepaticTitle', 'abxHepaticRec'),
+                            Renal: (t) => generateResultCard('abxRenalTitle', 'abxRenalRec'),
+                            Alcohol: (t) => generateResultCard('abxAlcoholTitle', 'abxAlcoholRec'),
+                        }
+                    }
+                },
+                Child: {
+                    Analgesic: {
+                        Paracetamol: (t) => generateResultCard('childAnalgesicParacetamolTitle', 'childAnalgesicParacetamolRec'),
+                        Ibuprofen: (t) => generateResultCard('childAnalgesicIbuprofenTitle', 'childAnalgesicIbuprofenRec'),
+                        DiclofenacNa: (t) => generateResultCard('childAnalgesicDiclofenacTitle', 'childAnalgesicDiclofenacRec'),
+                    },
+                    Antibiotic: {
+                        WithIntervention: (t) => generateResultCard('childAbxInterventionTitle', 'childAbxInterventionRec'),
+                        CellulitisNoOpen: (t) => generateResultCard('childAbxCellulitisTitle', 'childAbxCellulitisRec'),
+                    },
+                    DoseRules: (t) => `<div class="result-card mt-6 brand-bg-light brand-border"><h3 class="font-bold text-lg brand-text">${t('doseCalcRules')}</h3>${t('doseCalcRulesContent')}</div>`,
+                }
+            });
+            
+            Object.assign(translations, {
+                // General UI
+                selectOption: { ar: 'اختر...', en: 'Select...' }, showRecommendation: { ar: 'عرض التوصية', en: 'Show Recommendation' }, recommendationTitle: { ar: '✅ الدواء المُرشح', en: '✅ Recommended Medication' }, none: { ar: 'لا يوجد', en: 'None' }, downloadPdf: {ar: 'تحميل الروشتة (PDF)', en: 'Download Prescription (PDF)'}, downloading: {ar: 'جاري التحميل...', en: 'Downloading...'}, pdfTitle: {ar: 'توصية روشتة طبية', en: 'Prescription Recommendation'}, pdfReason: {ar: 'سبب وصف العلاج:', en: 'Reason for Prescription:'}, pdfBuiltByV2: {ar: 'بواسطة: دكتور محمود حرب', en: 'By: Dr. Mahmoud Harb'}, pdfCaption: {ar: 'خليك دايما Smarter With Ai', en: 'Always be Smarter With Ai'}, pdfThanksV2: {ar: 'شكراً لاستخدامك مساعد طبيب الأسنان الرقمي.', en: 'Thank you for using the Digital Dental Assistant.'}, pdfPatientType: {ar: 'نوع المريض', en: 'Patient Type'}, pdfMedCategory: {ar: 'نوع العلاج', en: 'Medication Type'}, Adult: {ar: 'بالغ', en: 'Adult'}, Child: {ar: 'طفل', en: 'Child'}, Analgesic: {ar: 'مسكن', en: 'Analgesic'}, Mouthwash: {ar: 'غسول فم', en: 'Mouthwash'}, Antibiotic: {ar: 'مضاد حيوي', en: 'Antibiotic'}, pdfDisclaimerV2: {ar: 'هذا التطبيق تم إنشاؤه خصيصاً لأطباء الأسنان.', en: 'This application is designed specifically for dentists.'}, pdfFollowUs: {ar: 'تابعنا على:', en: 'Follow us on:'},
+                // Categories
+                painLevel: { ar: 'مستوى الألم؟', en: 'Pain Level?' }, mild: { ar: 'خفيف', en: 'Mild' }, moderate: { ar: 'متوسط', en: 'Moderate' }, severe: { ar: 'شديد', en: 'Severe' }, specialConsiderations: { ar: 'هل توجد أي اعتبارات خاصة؟', en: 'Any Special Considerations?' }, pregnancy: { ar: 'حامل أو بترضع', en: 'Pregnancy / Breast feeding' }, hypertension: { ar: 'مريض ضغط', en: 'Hypertension' }, stomachProblems: { ar: 'مشاكل في المعدة', en: 'Stomach Problems' }, hepaticPatient: { ar: 'مريض كبد', en: 'Hepatic Patient' }, renalPatient: { ar: 'مريض كلى', en: 'Renal Patient' }, cardiacPatient: { ar: 'مريض قلب', en: 'Cardiac Patient' }, indication: { ar: 'سبب الاستخدام؟', en: 'Indication for Use?' }, pdl: { ar: 'أمراض اللثة أو بعد الجراحة', en: 'PDL disease / post-surgery' }, ulcers: { ar: 'قرح في الفم', en: 'Ulcers' }, mucositis: { ar: 'التهاب الغشاء المخاطي', en: 'Mucositis / Burning mouth' }, halitosis: { ar: 'رائحة الفم الكريهة', en: 'Halitosis' }, highCariesRisk: { ar: 'عرضة عالية للتسوس', en: 'High caries risk' }, xerostomia: { ar: 'جفاف الفم', en: 'Xerostomia' }, whitening: { ar: 'تبييض الأسنان', en: 'Whitening' }, mouthwashNotForChildren: { ar: 'لا ينصح باستخدام غسول الفم للأطفال بشكل عام بدون استشارة متخصصة.', en: 'Mouthwash is generally not recommended for children without specialized consultation.' }, diagnosis: { ar: 'ما هو التشخيص؟', en: 'What is the Diagnosis?' }, abscessCellulitis: { ar: 'خُرّاج / التهاب خلوي', en: 'Abscess / Cellulitis' }, anug: { ar: 'التهاب اللثة التقرحي الناخر (ANUG)', en: 'ANUG' }, aggressivePeriodontitis: { ar: 'التهاب دواعم السن المتقدم', en: 'Aggressive periodontitis' }, osteomyelitis: { ar: 'التهاب العظم', en: 'Osteomyelitis' }, immunoCompromised: { ar: 'مريض مناعته ضعيفة', en: 'Immuno-compromised' }, prophylaxis: { ar: 'وقاية قبل الجراحة (حالات خاصة)', en: 'Prophylaxis (special cases)' }, penicillinAllergy: { ar: 'حساسية بنسلين', en: 'Penicillin allergy' }, alcoholConsumer: { ar: 'يتناول الكحول', en: 'Consumes alcohol' }, chooseDrug: { ar: 'اختر الدواء', en: 'Choose the Drug' }, paracetamol: {ar: 'Paracetamol', en: 'Paracetamol'}, ibuprofen: {ar: 'Ibuprofen', en: 'Ibuprofen'}, diclofenacNa: {ar: 'Diclofenac Na', en: 'Diclofenac Na'}, clinicalSituation: { ar: 'ما هي الحالة السريرية؟', en: 'What is the Clinical Situation?' }, withIntervention: { ar: 'بعد تدخل علاجي', en: 'With intervention' }, cellulitisNoOpen: { ar: 'التهاب خلوي والطفل لا يستطيع فتح فمه', en: 'Cellulitis & can\'t open mouth' },
+                // Result Card Content
+                analgesicParacetamolTitle: { ar: 'Paracetamol', en: 'Paracetamol' },
+                analgesicParacetamolRec: { ar: `<p><b>الدواء:</b> Paracetamol</p><p><b>الاسم التجاري:</b> Panadol / Cetal / Hepamol</p><p><b>الجرعة:</b> 500mg, عند اللزوم (بحد أقصى 4000mg/day)</p>`, en: `<p><b>Drug:</b> Paracetamol</p><p><b>Brand Name:</b> Panadol / Cetal / Hepamol</p><p><b>Dosage:</b> 500mg, as needed (Max 4000mg/day)</p>` },
+                analgesicPregnancyRec: { ar: `<p><b>الدواء:</b> Paracetamol</p><p><b>الاسم التجاري:</b> Panadol</p><p><b>ملاحظة:</b> آمن في الحمل والرضاعة.</p>`, en: `<p><b>Drug:</b> Paracetamol</p><p><b>Brand Name:</b> Panadol</p><p><b>Note:</b> Safe in pregnancy and breastfeeding.</p>` },
+                analgesicHypertensionRec: { ar: `<p><b>الدواء:</b> Paracetamol</p><p><b>الاسم التجاري:</b> Panadol</p><p><b>ملاحظة:</b> آمن لمرضى الضغط.</p>`, en: `<p><b>Drug:</b> Paracetamol</p><p><b>Brand Name:</b> Panadol</p><p><b>Note:</b> Safe for hypertensive patients.</p>` },
+                analgesicStomachRec: { ar: `<p><b>الدواء:</b> Paracetamol</p><p><b>الاسم التجاري:</b> Panadol</p><p><b>ملاحظة:</b> آمن مع مشاكل المعدة.</p>`, en: `<p><b>Drug:</b> Paracetamol</p><p><b>Brand Name:</b> Panadol</p><p><b>Note:</b> Safe with stomach problems.</p>` },
+                analgesicHepaticTitle: { ar: 'Paracetamol (Hepamol)', en: 'Paracetamol (Hepamol)' },
+                analgesicHepaticRec: { ar: `<p><b>الدواء:</b> Paracetamol (with Methionine)</p><p><b>الاسم التجاري:</b> Hepamol</p><p><b>ملاحظة:</b> مفضل لمريض الكبد.</p>`, en: `<p><b>Drug:</b> Paracetamol (with Methionine)</p><p><b>Brand Name:</b> Hepamol</p><p><b>Note:</b> Preferred for hepatic patient.</p>` },
+                analgesicRenalTitle: { ar: 'Hi-Dac', en: 'Hi-Dac' },
+                analgesicRenalRec: { ar: `<p><b>الاسم التجاري:</b> Hi-Dac</p><p><b>الجرعة:</b> 200mg, 2x/day</p><p><b>ملاحظة:</b> آمن لمريض الكلى.</p>`, en: `<p><b>Brand Name:</b> Hi-Dac</p><p><b>Dosage:</b> 200mg, 2x/day</p><p><b>Note:</b> Safe for renal patient.</p>` },
+                analgesicCardiacTitle: { ar: 'لمريض القلب', en: 'For Cardiac Patient' },
+                analgesicCardiacRec: { ar: `<p><b>لفترة قصيرة:</b> Naprofen 500mg, 2x/day</p><p><b>لفترة طويلة:</b> Celebrex 200mg, 2x/day</p>`, en: `<p><b>Short term:</b> Naprofen 500mg, 2x/day</p><p><b>Long term:</b> Celebrex 200mg, 2x/day</p>` },
+                analgesicModerateTitle: { ar: 'للألم المتوسط', en: 'For Moderate Pain' },
+                analgesicModerateRec: { ar: `<p><b>الدواء:</b> Ibuprofen or Diclofenac K</p><p><b>الاسم التجاري:</b> Brufen 600mg (2x/day) OR Cataflam 50mg (3x/day)</p>`, en: `<p><b>Drug:</b> Ibuprofen or Diclofenac K</p><p><b>Brand Name:</b> Brufen 600mg (2x/day) OR Cataflam 50mg (3x/day)</p>` },
+                analgesicSevereTitle: { ar: 'للألم الشديد', en: 'For Severe Pain' },
+                analgesicSevereRec: { ar: `<p><b>الدواء:</b> Diclofenac Na or Ketorolac (حقن)</p><p><b>الاسم التجاري:</b> Voltaren 75mg amp OR Ketolac 30mg amp</p>`, en: `<p><b>Drug:</b> Diclofenac Na or Ketorolac (Injections)</p><p><b>Brand Name:</b> Voltaren 75mg amp OR Ketolac 30mg amp</p>` },
+
+                mwPdlTitle: { ar: 'Chlorhexidine (CHX)', en: 'Chlorhexidine (CHX)' },
+                mwPdlRec: { ar: `<p><b>الاسم التجاري:</b> Orovex / Hexitol</p><p><b>الجرعة:</b> 10-15ml لمدة 30 ثانية، مرتين يومياً</p><p><b>ملاحظة:</b> <b>تحذير:</b> لا يستخدم لأكثر من 14 يوم لتجنب التصبغ.</p>`, en: `<p><b>Brand Name:</b> Orovex / Hexitol</p><p><b>Dosage:</b> 10-15ml for 30 seconds, twice daily</p><p><b>Note:</b> <b>Warning:</b> Do not use for more than 14 days to avoid staining.</p>` },
+                mwUlcersTitle: { ar: 'Benzydamine HCl / Hyaluronic Acid', en: 'Benzydamine HCl / Hyaluronic Acid' },
+                mwUlcersRec: { ar: `<p><b>لتسكين الألم:</b> Tantum Verde / B.B.C Spray (3-4 مرات يومياً)</p><p><b>لتسريع الالتئام:</b> Orovex H / Aftamed / Gengigel</p><p><b>ملاحظة:</b> يمكن استخدام غسول CHX معه لمنع العدوى الثانوية.</p>`, en: `<p><b>For pain relief:</b> Tantum Verde / B.B.C Spray (3-4 times daily)</p><p><b>For healing:</b> Orovex H / Aftamed / Gengigel</p><p><b>Note:</b> CHX mouthwash can be used to prevent secondary infection.</p>` },
+                mwMucositisTitle: { ar: 'Benzydamine HCl', en: 'Benzydamine HCl' },
+                mwMucositisRec: { ar: `<p><b>الاسم التجاري:</b> Tantum Verde</p><p><b>الجرعة:</b> 15ml لمدة 30 ثانية، 2-3 مرات يومياً</p><p><b>ملاحظة:</b> لتقليل الألم.</p>`, en: `<p><b>Brand Name:</b> Tantum Verde</p><p><b>Dosage:</b> 15ml for 30 seconds, 2-3 times daily</p><p><b>Note:</b> To decrease pain.</p>` },
+                mwHalitosisTitle: { ar: 'Essential Oils / CHX', en: 'Essential Oils / CHX' },
+                mwHalitosisRec: { ar: `<p><b>الاسم التجاري:</b> Listerine OR Orovex/Hexitol</p><p><b>ملاحظة:</b> يجب إزالة السبب أولاً.</p>`, en: `<p><b>Brand Name:</b> Listerine OR Orovex/Hexitol</p><p><b>Note:</b> The cause must be removed first.</p>` },
+                mwCariesTitle: { ar: 'Fluoride Mouthwash', en: 'Fluoride Mouthwash' },
+                mwCariesRec: { ar: `<p><b>الاسم التجاري:</b> Orovex delicate / Ezafluor / Sensodyne / Aqua fresh</p><p><b>الجرعة:</b> 0.1%, مرتين يومياً</p>`, en: `<p><b>Brand Name:</b> Orovex delicate / Ezafluor / Sensodyne / Aqua fresh</p><p><b>Dosage:</b> 0.1%, Twice daily</p>` },
+                mwXerostomiaTitle: { ar: 'Alcohol-Free Essential Oils', en: 'Alcohol-Free Essential Oils' },
+                mwXerostomiaRec: { ar: `<p><b>الاسم التجاري:</b> Listerine - Total care (Zero alcohol)</p>`, en: `<p><b>Brand Name:</b> Listerine - Total care (Zero alcohol)</p>` },
+                mwWhiteningTitle: { ar: 'Hydrogen Peroxide (H2O2)', en: 'Hydrogen Peroxide (H2O2)' },
+                mwWhiteningRec: { ar: `<p><b>ملاحظة:</b> يستخدم لمدة 12 أسبوع للحصول على تأثير التبييض.</p>`, en: `<p><b>Note:</b> Use for 12 weeks for whitening effect.</p>` },
+
+                abxAbscessTitle: { ar: 'لخُرّاج / التهاب خلوي', en: 'For Abscess / Cellulitis' },
+                abxAbscessRec: { ar: `<p><b>التوصية:</b> علاج مركب</p><p>1. <b>Amoxicillin + Clavulanic acid:</b> Augmentin / Hibiotic 1g (2x/day)</p><p>2. <b>Metronidazole:</b> Flagyl / Amrizole 500mg (3x/day)</p>`, en: `<p><b>Recommendation:</b> Combination therapy</p><p>1. <b>Amoxicillin + Clavulanic acid:</b> Augmentin / Hibiotic 1g (2x/day)</p><p>2. <b>Metronidazole:</b> Flagyl / Amrizole 500mg (3x/day)</p>` },
+                abxAnugTitle: { ar: 'Metronidazole', en: 'Metronidazole' },
+                abxAnugRec: { ar: `<p><b>الاسم التجاري:</b> Flagyl / Amrizole</p><p><b>الجرعة:</b> 500mg, 3x/day</p>`, en: `<p><b>Brand Name:</b> Flagyl / Amrizole</p><p><b>Dosage:</b> 500mg, 3x/day</p>` },
+                abxAggressiveTitle: { ar: 'لالتهاب دواعم السن المتقدم', en: 'For Aggressive Periodontitis' },
+                abxAggressiveRec: { ar: `<p><b>التوصية:</b> علاج مركب</p><p>1. <b>Amoxicillin + Clavulanic acid:</b> Augmentin 1g (2x/day)</p><p>2. <b>Metronidazole:</b> Flagyl 500mg (3x/day)</p>`, en: `<p><b>Recommendation:</b> Combination therapy</p><p>1. <b>Amoxicillin + Clavulanic acid:</b> Augmentin 1g (2x/day)</p><p>2. <b>Metronidazole:</b> Flagyl 500mg (3x/day)</p>` },
+                abxOsteoTitle: { ar: 'Clindamycin', en: 'Clindamycin' },
+                abxOsteoRec: { ar: `<p><b>الاسم التجاري:</b> Clindam 300 / Dalacin C</p><p><b>الجرعة:</b> 300mg, 3x/day</p><p><b>ملاحظة:</b> يتركز في العظام.</p>`, en: `<p><b>Brand Name:</b> Clindam 300 / Dalacin C</p><p><b>Dosage:</b> 300mg, 3x/day</p><p><b>Note:</b> Concentrates in bone.</p>` },
+                abxImmunoTitle: { ar: 'وقاية للمناعة الضعيفة', en: 'Prophylaxis for Immuno-compromised' },
+                abxImmunoRec: { ar: `<p>يتم وصف مضاد حيوي وقائي للمرضى ذوي المناعة الضعيفة.</p>`, en: `<p>Prophylactic antibiotic is prescribed for immuno-compromised patients.</p>` },
+                abxProphylaxisTitle: { ar: 'وقاية للحالات الخاصة', en: 'Prophylaxis for Special Cases' },
+                abxProphylaxisRec: { ar: `<p>يتم وصف مضاد حيوي وقائي للمرضى ذوي الحالات القلبية الخاصة.</p>`, en: `<p>Prophylactic antibiotic is prescribed for patients with special cardiac conditions.</p>` },
+                abxAllergyTitle: { ar: 'لحساسية البنسلين', en: 'For Penicillin Allergy' },
+                abxAllergyRec: { ar: `<p><b>البديل:</b> Clindamycin</p><p><b>الاسم التجاري:</b> Clindam 300mg, 3x/day</p>`, en: `<p><b>Alternative:</b> Clindamycin</p><p><b>Brand Name:</b> Clindam 300mg, 3x/day</p>` },
+                abxPregnancyTitle: { ar: 'للحمل والرضاعة', en: 'For Pregnancy & Breastfeeding' },
+                abxPregnancyRec: { ar: `<p><b>آمن:</b> B-Lactam (e.g., Amoxicillin)</p><p><b>ممنوع:</b> Metronidazole أثناء الرضاعة.</p>`, en: `<p><b>Safe:</b> B-Lactam (e.g., Amoxicillin)</p><p><b>Contraindicated:</b> Metronidazole during breastfeeding.</p>` },
+                abxHepaticTitle: { ar: 'لمريض الكبد', en: 'For Hepatic Patient' },
+                abxHepaticRec: { ar: `<p><b>آمن:</b> Cephalosporins (e.g., Cefotax/Ceftriaxone)</p><p><b>تحذير:</b> تجنب حمض Clavulanic لأنه قد يضر الكبد.</p>`, en: `<p><b>Safe:</b> Cephalosporins (e.g., Cefotax/Ceftriaxone)</p><p><b>Warning:</b> Avoid Clavulanic acid as it is potentially hepatotoxic.</p>` },
+                abxRenalTitle: { ar: 'لمريض الكلى', en: 'For Renal Patient' },
+                abxRenalRec: { ar: `<p><b>آمن:</b> Clindamycin</p>`, en: `<p><b>Safe:</b> Clindamycin</p>` },
+                abxAlcoholTitle: { ar: 'لمن يتناول الكحول', en: 'For Alcohol Consumer' },
+                abxAlcoholRec: { ar: `<p><b>تحذير:</b> تجنب Metronidazole تماماً لوجود تفاعلات خطيرة.</p>`, en: `<p><b>Warning:</b> Avoid Metronidazole completely due to serious interactions.</p>` },
+
+                childAnalgesicParacetamolTitle: { ar: 'Paracetamol', en: 'Paracetamol' },
+                childAnalgesicParacetamolRec: { ar: `<p><b>الاسم التجاري:</b> Cetal</p><p><b>الشكل الدوائي:</b> شراب (250mg) أو نقط فموية (120mg)</p><p><b>الجرعة:</b> 2.5cm عند اللزوم</p>`, en: `<p><b>Brand Name:</b> Cetal</p><p><b>Form:</b> Syrup (250mg) or Oral Drops (120mg)</p><p><b>Dosage:</b> 2.5cm as needed</p>` },
+                childAnalgesicIbuprofenTitle: { ar: 'Ibuprofen', en: 'Ibuprofen' },
+                childAnalgesicIbuprofenRec: { ar: `<p><b>الاسم التجاري:</b> Brufen</p><p><b>الشكل الدوائي:</b> شراب (100mg)</p><p><b>الجرعة:</b> 5cm عند اللزوم (بحد أقصى 3 مرات)</p>`, en: `<p><b>Brand Name:</b> Brufen</p><p><b>Form:</b> Syrup (100mg)</p><p><b>Dosage:</b> 5cm as needed (Max 3 times)</p>` },
+                childAnalgesicDiclofenacTitle: { ar: 'Diclofenac Na', en: 'Diclofenac Na' },
+                childAnalgesicDiclofenacRec: { ar: `<p><b>الاسم التجاري:</b> Catafly</p><p><b>الشكل الدوائي:</b> معلق (2mg)</p><p><b>الجرعة:</b> 5cm عند اللزوم (بحد أقصى 3 مرات)</p>`, en: `<p><b>Brand Name:</b> Catafly</p><p><b>Form:</b> Suspension (2mg)</p><p><b>Dosage:</b> 5cm as needed (Max 3 times)</p>` },
+                childAbxInterventionTitle: { ar: 'بعد تدخل علاجي', en: 'With Intervention' },
+                childAbxInterventionRec: { ar: `<p><b>التوصية:</b> Aerobic only</p><p><b>الدواء:</b> Amoxicillin + clavulanic acid</p><p><b>الاسم التجاري:</b> Augmentin / Hibiotic Susp.</p><p><b>الجرعة:</b> 5cm, 3x/day</p>`, en: `<p><b>Recommendation:</b> Aerobic only</p><p><b>Drug:</b> Amoxicillin + clavulanic acid</p><p><b>Brand Name:</b> Augmentin / Hibiotic Susp.</p><p><b>Dosage:</b> 5cm, 3x/day</p>` },
+                childAbxCellulitisTitle: { ar: 'التهاب خلوي', en: 'Cellulitis' },
+                childAbxCellulitisRec: { ar: `<p><b>التوصية:</b> Combination</p><p>1. <b>Amoxicillin + clavulanic acid:</b> Hibiotic Susp. (5cm, 3x/day)</p><p>2. <b>Metronidazole:</b> Flagyl Susp. (125mg), 3x/day</p>`, en: `<p><b>Recommendation:</b> Combination</p><p>1. <b>Amoxicillin + clavulanic acid:</b> Hibiotic Susp. (5cm, 3x/day)</p><p>2. <b>Metronidazole:</b> Flagyl Susp. (125mg), 3x/day</p>` },
+                doseCalcRules: { ar: 'قواعد حساب جرعات الأطفال', en: 'Pediatric Dose Calculation Rules' },
+                doseCalcRulesContent: { ar: `<ul class="list-disc list-inside mt-2 space-y-2 brand-text"><li><b>قاعدة كلارك (حسب الوزن):</b> (وزن الطفل بالكيلو / 70) x جرعة البالغ</li><li><b>قاعدة يونج (حسب العمر):</b> (عمر الطفل بالسنوات / (عمره + 12)) x جرعة البالغ</li><li><b>القاعدة العامة (حسب العمر):</b><ul class="list-disc list-inside ml-5 mt-1"><li><b>3 سنوات:</b> 1/4 جرعة البالغ</li><li><b>6 سنوات:</b> 1/2 جرعة البالغ</li><li><b>9 سنوات:</b> 3/4 جرعة البالغ</li><li><b>12 سنة:</b> جرعة البالغ كاملة</li></ul></li></ul>`, en: `<ul class="list-disc list-inside mt-2 space-y-2 brand-text"><li><b>Clark's Rule (by Weight):</b> (Child's weight in Kg / 70) x Adult dose</li><li><b>Young's Rule (by Age):</b> (Child's age in years / (Child's age + 12)) x Adult dose</li><li><b>General Rule (by Age):</b><ul class="list-disc list-inside ml-5 mt-1"><li><b>3 years:</b> 1/4 of the adult dose</li><li><b>6 years:</b> 1/2 of the adult dose</li><li><b>9 years:</b> 3/4 of the adult dose</li><li><b>12 years:</b> Full adult dose</li></ul></li></ul>` },
+            });
+
+            updateUI();
+        });
+    </script>
+
+</body>
+</html>
